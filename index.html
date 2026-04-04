@@ -1,0 +1,779 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SimuLang — AI-LANG CELV 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,300;0,600;0,900;1,300&family=Cabinet+Grotesk:wght@300;400;500;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0d1117;
+    --surface: #161b22;
+    --surface2: #1c2230;
+    --accent: #58a6ff;
+    --amber: #e3b341;
+    --green: #3fb950;
+    --coral: #ff7b72;
+    --text: #e6edf3;
+    --sub: #8b949e;
+    --border: rgba(255,255,255,0.08);
+    --radius: 10px;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Cabinet Grotesk', sans-serif;
+    line-height: 1.5;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(13,17,23,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 28px;
+    height: 52px;
+  }
+
+  .nav-brand {
+    font-family: 'Fraunces', serif;
+    font-size: 18px;
+    font-weight: 900;
+    letter-spacing: -0.02em;
+  }
+
+  .nav-brand em { font-style: italic; color: var(--accent); font-weight: 300; }
+
+  .nav-tabs {
+    display: flex;
+    gap: 4px;
+  }
+
+  .nav-tab {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 6px 14px;
+    border-radius: 6px;
+    border: none;
+    background: transparent;
+    color: var(--sub);
+    cursor: pointer;
+    transition: background 0.18s, color 0.18s;
+  }
+
+  .nav-tab:hover { background: var(--surface); color: var(--text); }
+  .nav-tab.active { background: var(--surface2); color: var(--accent); }
+
+  .nav-badge {
+    font-family: 'DM Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--sub);
+  }
+
+  /* ── SECTIONS ── */
+  .section-panel { display: none; }
+  .section-panel.active { display: block; }
+
+  .page {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 52px 28px 80px;
+  }
+
+  /* ── SHARED ATOMS ── */
+  .eyebrow {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 14px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .eyebrow::before { content:''; display:inline-block; width:20px; height:1px; background:var(--accent); }
+
+  .block-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 8px;
+  }
+
+  .section-head {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--sub);
+    margin-bottom: 14px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .section-head::after { content:''; flex:1; height:1px; background:var(--border); }
+
+  .pill {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.08em;
+    padding: 5px 12px;
+    border-radius: 20px;
+    border: 1px solid var(--border);
+    color: var(--sub);
+  }
+  .pill.hl { border-color:rgba(88,166,255,0.3); color:var(--accent); background:rgba(88,166,255,0.06); }
+
+  .mb40 { margin-bottom: 40px; }
+  .mb48 { margin-bottom: 48px; }
+
+  /* ── INFOGRAPHIC SECTION ── */
+
+  .header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 32px;
+  }
+
+  .header-left { flex: 1; }
+
+  h1 {
+    font-family: 'Fraunces', serif;
+    font-size: clamp(48px, 8vw, 76px);
+    font-weight: 900;
+    line-height: 0.92;
+    letter-spacing: -0.03em;
+  }
+  h1 em { font-style:italic; color:var(--accent); font-weight:300; }
+
+  .tagline {
+    margin-top: 18px;
+    font-size: 15px;
+    color: var(--sub);
+    font-weight: 300;
+    max-width: 340px;
+    line-height: 1.6;
+  }
+
+  .pills { display:flex; flex-wrap:wrap; gap:8px; margin-top:20px; }
+
+  .cecrl-badge {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 24px 20px;
+    text-align: center;
+    min-width: 160px;
+    flex-shrink: 0;
+  }
+  .cecrl-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--sub);
+    margin-bottom: 14px;
+  }
+  .cecrl-row { display:flex; align-items:center; gap:8px; justify-content:center; }
+  .cecrl-tag { font-family:'Fraunces',serif; font-size:18px; font-weight:900; width:36px; text-align:center; }
+  .cecrl-tag.a2 { color:var(--coral); }
+  .cecrl-tag.b1 { color:var(--green); }
+  .cecrl-arrow { font-size:18px; color:var(--amber); }
+  .cecrl-lang { margin-top:16px; padding-top:14px; border-top:1px solid var(--border); font-size:11px; font-weight:500; color:var(--sub); line-height:1.4; }
+
+  .finalite {
+    border-left: 2px solid var(--accent);
+    padding: 20px 24px;
+    background: rgba(88,166,255,0.05);
+    border-radius: 0 var(--radius) var(--radius) 0;
+  }
+  .finalite p { font-size:15px; color:#c9d1d9; font-weight:300; line-height:1.7; }
+  .finalite p strong { color:var(--text); font-weight:500; }
+
+  .obj-grid { display:grid; grid-template-columns:repeat(2,1fr); gap:10px; }
+  .obj {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 14px 16px;
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+  }
+  .obj-glyph {
+    width:32px; height:32px; border-radius:6px;
+    display:flex; align-items:center; justify-content:center;
+    font-size:15px; flex-shrink:0; background:var(--surface2);
+  }
+  .obj p { font-size:13px; color:#8b949e; line-height:1.5; }
+  .obj p strong { color:var(--text); font-weight:500; }
+
+  .seance-list { display:flex; flex-direction:column; gap:2px; }
+  .seance {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 18px 20px;
+    display: grid;
+    grid-template-columns: 48px 1fr auto;
+    align-items: center;
+    gap: 16px;
+    transition: border-color 0.2s, background 0.2s;
+  }
+  .seance:hover { border-color:rgba(255,255,255,0.15); background:var(--surface2); }
+  .seance-n { font-family:'Fraunces',serif; font-size:32px; font-weight:900; line-height:1; text-align:center; }
+  .s1 .seance-n { color:var(--amber); }
+  .s2 .seance-n { color:var(--accent); }
+  .s3 .seance-n { color:var(--green); }
+  .s4 .seance-n { color:var(--coral); }
+  .seance-name { font-size:14px; font-weight:700; margin-bottom:4px; }
+  .seance-desc { font-size:12px; color:var(--sub); line-height:1.55; }
+  .seance-chip {
+    font-family:'DM Mono',monospace; font-size:9px; letter-spacing:0.1em;
+    text-transform:uppercase; padding:4px 10px; border-radius:20px;
+    white-space:nowrap; flex-shrink:0;
+  }
+  .s1 .seance-chip { background:rgba(227,179,65,0.12); color:var(--amber); border:1px solid rgba(227,179,65,0.2); }
+  .s2 .seance-chip { background:rgba(88,166,255,0.12); color:var(--accent); border:1px solid rgba(88,166,255,0.2); }
+  .s3 .seance-chip { background:rgba(63,185,80,0.12); color:var(--green); border:1px solid rgba(63,185,80,0.2); }
+  .s4 .seance-chip { background:rgba(255,123,114,0.12); color:var(--coral); border:1px solid rgba(255,123,114,0.2); }
+
+  .roles { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+  .role { border-radius:var(--radius); padding:22px; border:1px solid var(--border); }
+  .role-ia { background:rgba(88,166,255,0.06); border-color:rgba(88,166,255,0.18); }
+  .role-hum { background:rgba(63,185,80,0.06); border-color:rgba(63,185,80,0.18); }
+  .role-header { display:flex; align-items:center; gap:10px; margin-bottom:16px; }
+  .role-ico { width:36px; height:36px; border-radius:8px; display:flex; align-items:center; justify-content:center; font-size:18px; }
+  .role-ia .role-ico { background:rgba(88,166,255,0.12); }
+  .role-hum .role-ico { background:rgba(63,185,80,0.12); }
+  .role-title { font-family:'Fraunces',serif; font-size:16px; font-weight:600; }
+  .role-ia .role-title { color:var(--accent); }
+  .role-hum .role-title { color:var(--green); }
+  .role-items { display:flex; flex-direction:column; gap:8px; }
+  .role-item { display:flex; align-items:flex-start; gap:8px; font-size:12.5px; color:var(--sub); line-height:1.4; }
+  .role-dot { width:5px; height:5px; border-radius:50%; flex-shrink:0; margin-top:5px; }
+  .role-ia .role-dot { background:var(--accent); }
+  .role-hum .role-dot { background:var(--green); }
+
+  .footer-strip {
+    margin-top: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 16px 20px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--surface);
+  }
+  .footer-name { font-family:'Fraunces',serif; font-size:15px; font-weight:600; color:var(--text); }
+  .footer-sub { font-family:'DM Mono',monospace; font-size:9px; letter-spacing:0.1em; text-transform:uppercase; color:var(--sub); margin-top:2px; }
+  .footer-tags { display:flex; gap:8px; }
+
+  /* ── SCENARIO TEXT SECTION ── */
+
+  .doc-header {
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 32px;
+    margin-bottom: 40px;
+  }
+
+  .doc-header h2 {
+    font-family: 'Fraunces', serif;
+    font-size: clamp(28px, 5vw, 44px);
+    font-weight: 900;
+    letter-spacing: -0.02em;
+    line-height: 1.05;
+    margin-bottom: 12px;
+  }
+
+  .doc-header h2 em { font-style:italic; color:var(--accent); font-weight:300; }
+
+  .doc-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 16px;
+  }
+
+  .doc-block {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 28px 32px;
+    margin-bottom: 20px;
+  }
+
+  .doc-block h3 {
+    font-family: 'Fraunces', serif;
+    font-size: 20px;
+    font-weight: 600;
+    color: var(--text);
+    margin-bottom: 14px;
+    letter-spacing: -0.01em;
+  }
+
+  .doc-block h3 span {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    font-weight: 400;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--sub);
+    display: block;
+    margin-bottom: 6px;
+  }
+
+  .doc-block p {
+    font-size: 14.5px;
+    color: #c9d1d9;
+    font-weight: 300;
+    line-height: 1.75;
+    margin-bottom: 12px;
+  }
+
+  .doc-block p:last-child { margin-bottom: 0; }
+
+  .doc-block p strong { color: var(--text); font-weight: 500; }
+
+  .step-list { display:flex; flex-direction:column; gap:16px; margin-top:4px; }
+
+  .step {
+    display: grid;
+    grid-template-columns: 44px 1fr;
+    gap: 16px;
+    align-items: flex-start;
+  }
+
+  .step-n {
+    font-family: 'Fraunces', serif;
+    font-size: 28px;
+    font-weight: 900;
+    line-height: 1;
+    text-align: center;
+    padding-top: 2px;
+  }
+
+  .step-1 .step-n { color:var(--amber); }
+  .step-2 .step-n { color:var(--accent); }
+  .step-3 .step-n { color:var(--green); }
+  .step-4 .step-n { color:var(--coral); }
+
+  .step-body {}
+
+  .step-title {
+    font-size: 14px;
+    font-weight: 700;
+    margin-bottom: 4px;
+    color: var(--text);
+  }
+
+  .step-desc {
+    font-size: 13px;
+    color: var(--sub);
+    line-height: 1.6;
+  }
+
+  .step-tag {
+    display: inline-block;
+    font-family: 'DM Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 3px 9px;
+    border-radius: 20px;
+    margin-bottom: 6px;
+  }
+
+  .step-1 .step-tag { background:rgba(227,179,65,0.12); color:var(--amber); border:1px solid rgba(227,179,65,0.2); }
+  .step-2 .step-tag { background:rgba(88,166,255,0.12); color:var(--accent); border:1px solid rgba(88,166,255,0.2); }
+  .step-3 .step-tag { background:rgba(63,185,80,0.12); color:var(--green); border:1px solid rgba(63,185,80,0.2); }
+  .step-4 .step-tag { background:rgba(255,123,114,0.12); color:var(--coral); border:1px solid rgba(255,123,114,0.2); }
+
+  .two-col { display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-top:4px; }
+
+  .col-card {
+    border-radius: 8px;
+    padding: 18px;
+  }
+
+  .col-ia { background:rgba(88,166,255,0.06); border:1px solid rgba(88,166,255,0.18); }
+  .col-hum { background:rgba(63,185,80,0.06); border:1px solid rgba(63,185,80,0.18); }
+
+  .col-title {
+    font-family: 'Fraunces', serif;
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 10px;
+  }
+  .col-ia .col-title { color:var(--accent); }
+  .col-hum .col-title { color:var(--green); }
+
+  .col-list { list-style:none; display:flex; flex-direction:column; gap:7px; }
+  .col-list li { font-size:12.5px; color:var(--sub); line-height:1.45; display:flex; gap:7px; align-items:flex-start; }
+  .col-list li::before { content:'→'; font-family:'DM Mono',monospace; font-size:10px; flex-shrink:0; margin-top:1px; }
+  .col-ia .col-list li::before { color:var(--accent); }
+  .col-hum .col-list li::before { color:var(--green); }
+
+  .highlight-box {
+    background: rgba(227,179,65,0.06);
+    border: 1px solid rgba(227,179,65,0.2);
+    border-radius: var(--radius);
+    padding: 20px 24px;
+    margin-top: 4px;
+  }
+
+  .highlight-box p {
+    font-size: 14px;
+    color: #c9d1d9;
+    line-height: 1.7;
+    margin-bottom: 10px;
+  }
+
+  .highlight-box p:last-child { margin-bottom:0; }
+  .highlight-box p strong { color:var(--amber); font-weight:500; }
+
+  @media (max-width: 600px) {
+    .header { flex-direction:column; }
+    .obj-grid { grid-template-columns:1fr; }
+    .roles { grid-template-columns:1fr; }
+    .seance { grid-template-columns:36px 1fr; }
+    .seance-chip { display:none; }
+    .footer-strip { flex-direction:column; gap:12px; align-items:flex-start; }
+    .two-col { grid-template-columns:1fr; }
+    .step { grid-template-columns:36px 1fr; }
+    nav { padding:0 16px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-brand">Simu<em>Lang</em></div>
+  <div class="nav-tabs">
+    <button class="nav-tab active" onclick="show('infographic', this)">Overview</button>
+    <button class="nav-tab" onclick="show('scenario', this)">Full Scenario</button>
+  </div>
+  <div class="nav-badge">AI-LANG · CELV Graz 2026</div>
+</nav>
+
+<!-- ══════════════════════════════════════════════════════ -->
+<!-- PANEL 1 : INFOGRAPHIC                                  -->
+<!-- ══════════════════════════════════════════════════════ -->
+<div id="infographic" class="section-panel active">
+<div class="page">
+
+  <div class="header mb48">
+    <div class="header-left">
+      <div class="eyebrow">Pedagogical scenario · AI-LANG CELV Graz 2026</div>
+      <h1>Simu<em>Lang</em></h1>
+      <p class="tagline">Preparing a job interview in the target language using generative AI, on Moodle.</p>
+      <div class="pills">
+        <span class="pill hl">Moodle + LLM</span>
+        <span class="pill">Adult job seekers</span>
+        <span class="pill">FR · NL professional</span>
+      </div>
+    </div>
+    <div class="cecrl-badge">
+      <div class="cecrl-label">CEFR Progression</div>
+      <div class="cecrl-row">
+        <span class="cecrl-tag a2">A2</span>
+        <span class="cecrl-arrow">→</span>
+        <span class="cecrl-tag b1">B1</span>
+      </div>
+      <div class="cecrl-lang">Professional French<br>Professional Dutch</div>
+    </div>
+  </div>
+
+  <div class="finalite mb40">
+    <div class="block-label">Purpose</div>
+    <p>Develop <strong>professional language competences</strong> (French or Dutch) through AI-simulated job interview practice, fully integrated into a Moodle sequence. The AI handles volume, immediacy and judgment-free feedback; the trainer focuses on what <strong>AI cannot assess</strong>: prosody, pragmatics, cultural adaptation.</p>
+  </div>
+
+  <div class="mb40">
+    <div class="section-head">Language objectives · CEFR</div>
+    <div class="obj-grid">
+      <div class="obj">
+        <div class="obj-glyph">💬</div>
+        <p><strong>Coherent oral discourse</strong> in a professional formal register</p>
+      </div>
+      <div class="obj">
+        <div class="obj-glyph">📖</div>
+        <p><strong>Sector-specific vocabulary</strong> relevant to the learner's target field</p>
+      </div>
+      <div class="obj">
+        <div class="obj-glyph">🧱</div>
+        <p><strong>Structured responses</strong> using the situation → action → result framework</p>
+      </div>
+      <div class="obj">
+        <div class="obj-glyph">🔎</div>
+        <p><strong>Self-correction</strong> of syntactic and lexical errors through CEFR-based reflection</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="mb40">
+    <div class="section-head">Sequence · 4 sessions on Moodle</div>
+    <div class="seance-list">
+      <div class="seance s1">
+        <div class="seance-n">1</div>
+        <div class="seance-body">
+          <div class="seance-name">Resources & lexical activation</div>
+          <div class="seance-desc">Sector vocabulary sheet, formal register phrases, annotated interview video. Learners log 5 reusable expressions in their Moodle learning journal.</div>
+        </div>
+        <div class="seance-chip">Pre-simulation</div>
+      </div>
+      <div class="seance s2">
+        <div class="seance-n">2</div>
+        <div class="seance-body">
+          <div class="seance-name">LLM simulation · 20 min</div>
+          <div class="seance-desc">The trainer pre-prompts the LLM to play a sector-specific recruiter. The AI flags register errors and proposes reformulations in the target language.</div>
+        </div>
+        <div class="seance-chip">AI simulation</div>
+      </div>
+      <div class="seance s3">
+        <div class="seance-n">3</div>
+        <div class="seance-body">
+          <div class="seance-name">Self-assessment on CEFR grid</div>
+          <div class="seance-desc">Moodle submission: skills in progress, recurring errors flagged by AI, retained reformulations. Builds language-learning reflexivity.</div>
+        </div>
+        <div class="seance-chip">Reflexivity</div>
+      </div>
+      <div class="seance s4">
+        <div class="seance-n">4</div>
+        <div class="seance-body">
+          <div class="seance-name">Trainer-led debrief · 10 min</div>
+          <div class="seance-desc">Individual session focused exclusively on what the AI cannot evaluate: prosody, silence management, cultural adaptation, discursive posture.</div>
+        </div>
+        <div class="seance-chip">Human</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="mb40">
+    <div class="section-head">Role distribution</div>
+    <div class="roles">
+      <div class="role role-ia">
+        <div class="role-header">
+          <div class="role-ico">⚡</div>
+          <div class="role-title">Artificial intelligence</div>
+        </div>
+        <div class="role-items">
+          <div class="role-item"><div class="role-dot"></div>Unlimited practice volume, no fatigue</div>
+          <div class="role-item"><div class="role-dot"></div>Instant feedback on syntax, vocabulary, register</div>
+          <div class="role-item"><div class="role-dot"></div>Available outside sessions, 24/7</div>
+          <div class="role-item"><div class="role-dot"></div>Judgment-free space (key lever for job seekers)</div>
+        </div>
+      </div>
+      <div class="role role-hum">
+        <div class="role-header">
+          <div class="role-ico">🎯</div>
+          <div class="role-title">Trainer</div>
+        </div>
+        <div class="role-items">
+          <div class="role-item"><div class="role-dot"></div>Designing the sector prompt and calibrating difficulty</div>
+          <div class="role-item"><div class="role-dot"></div>Regulating pragmatic and cultural competences</div>
+          <div class="role-item"><div class="role-dot"></div>Assessing what the AI cannot simulate</div>
+          <div class="role-item"><div class="role-dot"></div>Validating CEFR progression</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer-strip">
+    <div>
+      <div class="footer-name">Rochane Kherbouche</div>
+      <div class="footer-sub">Educational Technologist · Digital Learning Expert</div>
+    </div>
+    <div class="footer-tags">
+      <span class="pill">AI-LANG · CELV Graz 2026</span>
+      <span class="pill hl">Moodle + LLM</span>
+    </div>
+  </div>
+
+</div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════ -->
+<!-- PANEL 2 : FULL SCENARIO TEXT                          -->
+<!-- ══════════════════════════════════════════════════════ -->
+<div id="scenario" class="section-panel">
+<div class="page">
+
+  <div class="doc-header">
+    <div class="eyebrow">Full pedagogical scenario · AI-LANG CELV Graz 2026</div>
+    <h2>Simu<em>Lang</em></h2>
+    <p style="font-size:15px; color:var(--sub); font-weight:300; line-height:1.6; margin-top:10px; max-width:600px;">
+      An AI-supported language learning scenario for adult job seekers, built around job interview simulation using a Large Language Model, fully integrated in Moodle.
+    </p>
+    <div class="doc-meta">
+      <span class="pill hl">Moodle + LLM</span>
+      <span class="pill">Adult learners · Professional insertion</span>
+      <span class="pill">French & Dutch professional</span>
+      <span class="pill">CEFR A2 → B1</span>
+    </div>
+  </div>
+
+  <!-- CONTEXT -->
+  <div class="doc-block mb40">
+    <h3><span>Context & rationale</span>Background</h3>
+    <p>SimuLang is a language learning scenario designed for adult job seekers enrolled in professional training programmes. It addresses a concrete pedagogical challenge: developing oral and written communication skills in a second professional language (French or Dutch) under real workplace constraints, while maximising practice time within a limited number of face-to-face sessions.</p>
+    <p>The scenario relies on a Large Language Model (LLM) integrated into Moodle to simulate a sector-specific recruiter, providing learners with repeated, judgment-free, immediately corrective practice. The trainer is freed from repetitive linguistic correction and can focus on higher-order competences that AI cannot assess.</p>
+  </div>
+
+  <!-- AUDIENCE & OBJECTIVES -->
+  <div class="doc-block mb40">
+    <h3><span>Audience & CEFR objectives</span>Who is this for?</h3>
+    <p><strong>Target audience:</strong> Adult learners in professional reintegration programmes. Entry level: A2. Target level: B1 (CEFR). Language: French professional or Dutch professional, depending on the learner's target sector.</p>
+    <p><strong>Language learning objectives at B1 level:</strong></p>
+    <div class="step-list" style="margin-top:12px;">
+      <div class="step step-1">
+        <div class="step-n">◆</div>
+        <div class="step-body">
+          <div class="step-title">Coherent oral production in formal professional register</div>
+          <div class="step-desc">Produce extended spoken discourse adapted to a formal professional context, using appropriate tone and register without major breakdowns in communication.</div>
+        </div>
+      </div>
+      <div class="step step-2">
+        <div class="step-n">◆</div>
+        <div class="step-body">
+          <div class="step-title">Sector-specific vocabulary</div>
+          <div class="step-desc">Mobilise and correctly use vocabulary relevant to the learner's target professional field (healthcare, logistics, administrative services, etc.).</div>
+        </div>
+      </div>
+      <div class="step step-3">
+        <div class="step-n">◆</div>
+        <div class="step-body">
+          <div class="step-title">Structured argumentation</div>
+          <div class="step-desc">Construct responses following the Situation → Action → Result framework, a standard professional communication structure across sectors.</div>
+        </div>
+      </div>
+      <div class="step step-4">
+        <div class="step-n">◆</div>
+        <div class="step-body">
+          <div class="step-title">Linguistic self-correction and reflexivity</div>
+          <div class="step-desc">Identify recurring syntactic and lexical errors through structured self-assessment, and apply targeted corrections using a simplified CEFR grid.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SEQUENCE -->
+  <div class="doc-block mb40">
+    <h3><span>4-session sequence on Moodle</span>Pedagogical design</h3>
+
+    <div class="step-list">
+      <div class="step step-1">
+        <div class="step-n">1</div>
+        <div class="step-body">
+          <div class="step-tag">Pre-simulation</div>
+          <div class="step-title">Resources & lexical activation</div>
+          <div class="step-desc">Learners access a Moodle resource page containing a sector vocabulary sheet, formal register phrase bank, and an annotated video of a professional interview. Task: identify and log 5 reusable expressions in their Moodle learning journal. <strong>Learning output:</strong> Moodle learning journal entry.</div>
+        </div>
+      </div>
+      <div class="step step-2">
+        <div class="step-n">2</div>
+        <div class="step-body">
+          <div class="step-tag">AI simulation · 20 min</div>
+          <div class="step-title">Job interview with the LLM</div>
+          <div class="step-desc">Learners access a Moodle activity integrating a pre-prompted LLM acting as a sector-specific recruiter. The prompt, designed by the trainer, instructs the LLM to: ask standard interview questions, flag register and syntax errors at the end of the exchange, and propose reformulations in the target language. The simulation runs in written form (with an optional oral variant using a transcription tool). <strong>Learning output:</strong> Simulation transcript.</div>
+        </div>
+      </div>
+      <div class="step step-3">
+        <div class="step-n">3</div>
+        <div class="step-body">
+          <div class="step-tag">Reflexivity</div>
+          <div class="step-title">Self-assessment on CEFR grid</div>
+          <div class="step-desc">Learners submit a structured self-assessment on Moodle using a simplified CEFR grid: which language competences are progressing, which recurring errors were flagged by the AI, and which reformulations they are retaining. This step develops metalinguistic awareness and learning autonomy. <strong>Learning output:</strong> CEFR self-assessment grid.</div>
+        </div>
+      </div>
+      <div class="step step-4">
+        <div class="step-n">4</div>
+        <div class="step-body">
+          <div class="step-tag">Human · 10 min</div>
+          <div class="step-title">Trainer-led individual debrief</div>
+          <div class="step-desc">The trainer reviews Moodle submissions and conducts a short individual session focused exclusively on competences the AI cannot evaluate: prosody and intonation, silence and turn-taking management, cultural adaptation in professional communication, discursive posture and nonverbal communication (where applicable). <strong>Learning output:</strong> Debrief summary note.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ROLE DISTRIBUTION -->
+  <div class="doc-block mb40">
+    <h3><span>Human-AI collaboration</span>Role distribution</h3>
+    <div class="two-col">
+      <div class="col-card col-ia">
+        <div class="col-title">⚡ What the AI handles</div>
+        <ul class="col-list">
+          <li>Unlimited practice volume without fatigue</li>
+          <li>Immediate feedback on syntax, vocabulary and register</li>
+          <li>Availability outside sessions, 24/7</li>
+          <li>Judgment-free environment (a key lever for adult learners in vulnerable situations)</li>
+        </ul>
+      </div>
+      <div class="col-card col-hum">
+        <div class="col-title">🎯 What the trainer handles</div>
+        <ul class="col-list">
+          <li>Designing and calibrating the sector-specific prompt</li>
+          <li>Regulating pragmatic and intercultural competences</li>
+          <li>Assessing non-simulable competences (prosody, posture)</li>
+          <li>Validating overall CEFR progression</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- VALUE-ADDED -->
+  <div class="doc-block mb40">
+    <h3><span>Why this matters</span>Transformative value for language learning</h3>
+    <div class="highlight-box">
+      <p><strong>Volume problem solved.</strong> A single trainer cannot provide 20 learners with sufficient individual oral practice time. The LLM multiplies practice opportunities without multiplying trainer workload. Each learner can run several simulations per week, at their own pace and outside class hours.</p>
+      <p><strong>Affective barrier reduced.</strong> Adult learners in professional reintegration frequently report anxiety about making mistakes in front of a trainer or peers. The AI creates a low-stakes, private space where errors are corrected without social cost, increasing willingness to take linguistic risks.</p>
+      <p><strong>Trainer time redirected.</strong> By offloading surface-level linguistic correction to the AI, the trainer's intervention time is concentrated on higher-value, non-simulable competences: the subtleties of professional communication that no LLM can currently model reliably, and the human relationship that sustains motivation.</p>
+      <p><strong>Moodle as the connective tissue.</strong> The scenario does not require any external platform. All learner productions, reflections and trainer notes are centralised in Moodle, making progression traceable, assessable and portable across training contexts.</p>
+    </div>
+  </div>
+
+  <!-- AUTHOR -->
+  <div class="footer-strip">
+    <div>
+      <div class="footer-name">Rochane Kherbouche</div>
+      <div class="footer-sub">Educational Technologist · Digital Learning Expert</div>
+    </div>
+    <div class="footer-tags">
+      <span class="pill">AI-LANG · CELV Graz 2026</span>
+      <span class="pill hl">Moodle + LLM</span>
+    </div>
+  </div>
+
+</div>
+</div>
+
+<script>
+  function show(id, btn) {
+    document.querySelectorAll('.section-panel').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+    btn.classList.add('active');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+</script>
+</body>
+</html>
