@@ -753,6 +753,57 @@
     </div>
   </div>
 
+  <!-- MOODLE TECHNICAL SETUP -->
+  <div class="doc-block mb40">
+    <h3><span>Moodle technical setup</span>What to configure</h3>
+    <p>The entire scenario runs on a standard Moodle installation. No specialist plugin is required for the core setup.</p>
+
+    <div class="step-list" style="margin-top:16px;">
+
+      <div class="step step-1">
+        <div class="step-n">1</div>
+        <div class="step-body">
+          <div class="step-tag">Session 1 · Static resources</div>
+          <div class="step-title">Page, File & Journal activities</div>
+          <div class="step-desc">Create a <strong>Page</strong> or <strong>File</strong> activity for the sector vocabulary sheet. Add a <strong>URL</strong> activity linking to the annotated interview video. Add a <strong>Journal</strong> or <strong>Assignment</strong> activity for the learner's expression log. All native Moodle activity types, no plugin required.</div>
+        </div>
+      </div>
+
+      <div class="step step-2">
+        <div class="step-n">2</div>
+        <div class="step-body">
+          <div class="step-tag">Session 2 · LLM simulation access</div>
+          <div class="step-title">URL activity + Moodle REST API</div>
+          <div class="step-desc">Add a <strong>URL activity</strong> pointing to the simulation interface hosted on the VPS — opens in a new tab. That is all Moodle needs to do on this side. To receive the transcript automatically from n8n, activate the Moodle Web Services: <em>Site administration > Plugins > Web services > Enable web services</em>, then generate a token for the n8n user. N8n uses this token to POST the transcript to the learner's assignment via the Moodle REST API.</div>
+        </div>
+      </div>
+
+      <div class="step step-3">
+        <div class="step-n">3</div>
+        <div class="step-body">
+          <div class="step-tag">Session 3 · Self-assessment</div>
+          <div class="step-title">Assignment activity with CEFR grid</div>
+          <div class="step-desc">Add an <strong>Assignment</strong> activity. Attach the simplified CEFR self-assessment grid as a downloadable file within the activity description. Learners complete and upload it. Alternatively, use the native <strong>Feedback</strong> activity to build the grid directly as an online form — no plugin needed.</div>
+        </div>
+      </div>
+
+      <div class="step step-4">
+        <div class="step-n">4</div>
+        <div class="step-body">
+          <div class="step-tag">Session 4 · Trainer debrief</div>
+          <div class="step-title">Assignment feedback or private annotation</div>
+          <div class="step-desc">The trainer uses the native feedback tools within the Session 2 Assignment: inline comments, audio feedback (Moodle 4.x), or a written note. No additional activity needed. The trainer's feedback is visible only to the individual learner.</div>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="highlight-box" style="margin-top:20px;">
+      <p><strong>Optional: xAPI tracking.</strong> If fine-grained competence tracking is required, install the <strong>Logstore xAPI plugin</strong> from the official Moodle plugin directory. This enables xAPI statements from the simulation interface to be sent to a Learning Record Store (LRS) connected to Moodle, tracking each exchange, error and reformulation as a discrete learning event.</p>
+      <p><strong>No plugin required for the core scenario.</strong> Sessions 1, 3 and 4 run entirely on native Moodle activity types. Session 2 requires only that the Moodle REST API (Web Services) be activated in site administration — a standard configuration step available in all Moodle versions from 3.x onwards.</p>
+    </div>
+  </div>
+
   <!-- AUTHOR -->
   <div class="footer-strip">
     <div>
